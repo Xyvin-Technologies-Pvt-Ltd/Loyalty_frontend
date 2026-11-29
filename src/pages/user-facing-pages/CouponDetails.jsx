@@ -1,5 +1,5 @@
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import RedeemCard from "../../components/User-Facing/RedeemCard";
 import { useEffect, useState } from "react";
 import { useCustomerAuth } from "../../hooks/useCustomerAuth";
@@ -9,7 +9,18 @@ import moment from "moment";
 
 const CouponDetails = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
+
+  // Go back without adding a new history entry, so the Offers page's
+  // own back arrow doesn't return to this coupon again.
+  const handleBackToRewards = () => {
+    if (location.state?.fromOffers) {
+      navigate(-1);
+    } else {
+      navigate("/user/offers", { replace: true });
+    }
+  };
   const [offerData, setOfferData] = useState([]);
   const { customerID, apiKey } = useCustomerAuth();
   const couponId = searchParams.get("couponId");
@@ -44,7 +55,7 @@ const CouponDetails = () => {
       <div className="relative bg-[#23243A]  pb-0">
         <button
           className="absolute top-4 left-4 bg-white bg-opacity-50 rounded-full px-3 py-1 flex items-center justify-center gap-1 cursor-pointer text-xs font-medium text-black"
-          onClick={() => navigate("/user/offers")}
+          onClick={handleBackToRewards}
         >
           <ArrowLeftIcon className="w-3 h-3 text-black" />
           Back to Rewards

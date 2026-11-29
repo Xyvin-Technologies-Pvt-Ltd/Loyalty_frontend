@@ -234,7 +234,9 @@ const UserOffers = () => {
                 return (
                   <div key={index}>
                     <OfferView
-                      onClick={() => navigate(couponUrl)}
+                      onClick={() =>
+                        navigate(couponUrl, { state: { fromOffers: true } })
+                      }
                       product={offer}
                     />
                     {index !== offerData.length - 1 && (
