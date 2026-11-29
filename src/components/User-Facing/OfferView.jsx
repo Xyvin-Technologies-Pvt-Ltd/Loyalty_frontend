@@ -37,10 +37,13 @@ const OfferView = ({ product, onClick }) => {
         <div className="flex items-center gap-1 text-[#0A7800] mt-1 text-sm">
           <CalendarDateRangeIcon className="w-4 h-4" />
           <span>
+            {/* Start date hidden — showing only "Valid until <end date>"
             {moment(product?.validityPeriod?.startDate)
               .locale("en")
               .format("DD MMM YYYY")}{" "}
             –{" "}
+            */}
+            Valid until{" "}
             {moment(product?.validityPeriod?.endDate)
               .locale("en")
               .format("DD MMM YYYY")}
