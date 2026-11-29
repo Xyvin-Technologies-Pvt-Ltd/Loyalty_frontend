@@ -47,7 +47,7 @@ const CouponDetails = () => {
           onClick={() => navigate("/user/offers")}
         >
           <ArrowLeftIcon className="w-3 h-3 text-black" />
-          Back
+          Back to Rewards
         </button>
         <img
           src={offerData?.posterImage}
