@@ -43,10 +43,11 @@ const CouponDetails = () => {
     <div className="max-w-md mx-auto bg-white min-h-screen pb-6 poppins-text">
       <div className="relative bg-[#23243A]  pb-0">
         <button
-          className="absolute top-4 left-4 bg-white w-8 h-8 bg-opacity-50 rounded-full p-0 flex items-center justify-center cursor-pointer"
+          className="absolute top-4 left-4 bg-white bg-opacity-50 rounded-full px-3 py-1 flex items-center justify-center gap-1 cursor-pointer text-xs font-medium text-black"
           onClick={() => navigate("/user/offers")}
         >
           <ArrowLeftIcon className="w-3 h-3 text-black" />
+          Back
         </button>
         <img
           src={offerData?.posterImage}
