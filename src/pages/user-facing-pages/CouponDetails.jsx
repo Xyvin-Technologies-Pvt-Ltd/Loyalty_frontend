@@ -54,10 +54,10 @@ const CouponDetails = () => {
     <div className="max-w-md mx-auto bg-white min-h-screen pb-6 poppins-text">
       <div className="relative bg-[#23243A]  pb-0">
         <button
-          className="absolute top-4 left-4 bg-white bg-opacity-50 rounded-full px-3 py-1 flex items-center justify-center gap-1 cursor-pointer text-xs font-medium text-black"
+          className="absolute top-4 left-4 bg-[#9FC423] bg-opacity-50 rounded-full px-3 py-1 flex items-center justify-center gap-1 cursor-pointer text-xs font-medium text-white"
           onClick={handleBackToRewards}
         >
-          <ArrowLeftIcon className="w-3 h-3 text-black" />
+          <ArrowLeftIcon className="w-3 h-3 text-white" />
           Back to Rewards
         </button>
         <img
