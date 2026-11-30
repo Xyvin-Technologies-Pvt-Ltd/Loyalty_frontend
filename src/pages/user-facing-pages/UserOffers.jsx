@@ -3,7 +3,7 @@ import {
   MagnifyingGlassIcon,
 } from "@heroicons/react/24/outline";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useCustomerAuth } from "../../hooks/useCustomerAuth";
 import sdkApi from "../../api/sdk";
@@ -32,6 +32,25 @@ const UserOffers = () => {
       setActiveCategory(categoryId);
     }
   }, [categoryId]);
+
+  // Keep the selected category chip visible in the horizontal list
+  const categoryListRef = useRef(null);
+  const activeChipRef = useRef(null);
+
+  useEffect(() => {
+    const container = categoryListRef.current;
+    const chip = activeChipRef.current;
+    if (!container || !chip) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const chipRect = chip.getBoundingClientRect();
+    const target =
+      container.scrollLeft +
+      (chipRect.left - containerRect.left) -
+      (containerRect.width - chipRect.width) / 2;
+
+    container.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+  }, [activeCategory, categories]);
 
   const fetchOfferData = async (resetData = false) => {
     try {
@@ -166,12 +185,14 @@ const UserOffers = () => {
 
       <div className="px-4 mb-4 mt-3">
         <div
+          ref={categoryListRef}
           className="flex gap-3 overflow-x-auto scrollbar-hide pb-2"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {categories?.map((category) => (
             <button
               key={category?._id}
+              ref={activeCategory === category?._id ? activeChipRef : null}
               onClick={() => setActiveCategory(category?._id)}
               className={`px-4 py-2 rounded-[10px] whitespace-nowrap text-sm font-medium transition-all duration-200 poppins-text ${
                 activeCategory === category?._id
@@ -213,7 +234,9 @@ const UserOffers = () => {
                 return (
                   <div key={index}>
                     <OfferView
-                      onClick={() => navigate(couponUrl)}
+                      onClick={() =>
+                        navigate(couponUrl, { state: { fromOffers: true } })
+                      }
                       product={offer}
                     />
                     {index !== offerData.length - 1 && (

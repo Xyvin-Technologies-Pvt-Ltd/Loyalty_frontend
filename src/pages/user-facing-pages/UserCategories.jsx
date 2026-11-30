@@ -119,7 +119,7 @@ const UserCategories = () => {
                     product={category}
                     onClick={() =>
                       navigateWithParams("/user/offers", {
-                        state: { category: category?._id },
+                        category: category?._id,
                       })
                     }
                   />
