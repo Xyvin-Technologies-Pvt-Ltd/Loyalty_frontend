@@ -50,7 +50,7 @@ const AddPoints = () => {
   const customerSearch = useDebouncedValue(customerSearchInput, 400);
   const pointCriteriaSearch = useDebouncedValue(pointCriteriaSearchInput, 400);
 
-  const { addToast, setBulkJob } = useUiStore();
+  const { addToast } = useUiStore();
 
   const { useGetCustomers } = useCustomers();
   const { data: customersData, isLoading: isLoadingCustomers } =
@@ -304,35 +304,17 @@ const AddPoints = () => {
     addPointsBulk.mutate(formData, {
       onSuccess: (response) => {
         const data = response?.data ?? response;
-        const jobId = data?.jobId;
-        const totalRows = data?.totalRows ?? bulkPreview.length;
-        const estimatedTimeMs = data?.estimatedTimeMs;
+        const totalRows = data?.total_rows ?? bulkPreview.length;
 
-        if (jobId) {
-          setBulkJob({
-            jobId,
-            status: "pending",
-            totalRows,
-            estimatedTimeMs,
-            progress: 0,
-            processedCount: 0,
-          });
-          addToast({
-            type: "success",
-            message:
-              "Upload started. Processing in background. You can navigate away and check the status bar above.",
-          });
-        } else {
-          addToast({
-            type: "success",
-            message: response?.message || "Bulk points uploaded successfully.",
-          });
-          setSuccessData({
-            message: response?.message || "Bulk points uploaded successfully.",
-            recordsProcessed: totalRows,
-          });
-          setShowSuccessModal(true);
-        }
+        addToast({
+          type: "success",
+          message: response?.message || "Bulk points uploaded successfully.",
+        });
+        setSuccessData({
+          message: response?.message || "Bulk points uploaded successfully.",
+          recordsProcessed: totalRows,
+        });
+        setShowSuccessModal(true);
         setBulkFile(null);
         setBulkPreview([]);
         setBulkRequestedBy("");
