@@ -18,11 +18,6 @@ const manualPointsApi = {
     return response.data;
   },
 
-  getBulkJobStatus: async (jobId) => {
-    const response = await apiClient.get(`${rootUrl}/add-bulk/status/${jobId}`);
-    return response.data;
-  },
-
   reduce: async (payload) => {
     const response = await apiClient.post(`${rootUrl}/reduce`, payload);
     return response.data;
