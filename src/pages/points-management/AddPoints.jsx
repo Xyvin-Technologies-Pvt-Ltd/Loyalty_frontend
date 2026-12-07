@@ -324,9 +324,14 @@ const AddPoints = () => {
         }
       },
       onError: (error) => {
+        const body = error?.response?.data;
+        const details = typeof body?.data === "string" ? body.data : "";
         setBulkError(
-          error?.response?.data?.message ||
-            "Failed to process bulk upload. Please review the file."
+          body?.message
+            ? details
+              ? `${body.message}: ${details}`
+              : body.message
+            : "Failed to process bulk upload. Please review the file."
         );
       },
     });
